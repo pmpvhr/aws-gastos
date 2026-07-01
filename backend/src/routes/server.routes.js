@@ -3,37 +3,39 @@ const router=express.Router();
 
 const gasto=require('../controllers/gastos.controllers');
 const usuario=require('../controllers/usuarios.controllers');
+const factura=require('../controllers/facturas.controllers');
 
-router.get('/misitio/gastos',gasto.getGastos);
-router.post('/misitio/gastos', gasto.addGasto);
-//router.get('misitio/gastos/:id',gasto.getGasto);
-router.put('misitio/gastos/:id',gasto.editGasto);
-router.delete('misitio/gastos/:id', gasto.deleteGasto);
-
-
-router.get('/misitio/usuarios',usuario.getUsuarios);
-router.post('/misitio/usuarios', usuario.addUsuario);
-//router.get('misitio/usuarios/:id',gasto.getUsuario);
-//router.put('misitio/usuarios/:id',gasto.editUsuario);
-//router.delete('misitio/usuarios/:id', gasto.deleteUsuario);
+router.get('/api/gastos',gasto.getGastos);
+router.post('/api/gastos', gasto.addGasto);
+//router.get('api/gastos/:id',gasto.getGasto);
+router.put('api/gastos/:id',gasto.editGasto);
+router.delete('api/gastos/:id', gasto.deleteGasto);
 
 
+router.get('/api/usuarios',usuario.getUsuarios);
+router.post('/api/usuarios', usuario.addUsuario);
+//router.get('/api/usuarios/:id',gasto.getUsuario);
+//router.put('/api/usuarios/:id',gasto.editUsuario);
+//router.delete('/api/usuarios/:id', gasto.deleteUsuario);
 
-router.get('/misitio',(req, res) => {
+router.get('/api/facturas',factura.getFacturas);
+router.post('/api/facturas', factura.addFactura);
+
+router.get('/api',(req, res) => {
   res.send('Bienvenido Backend Cálculo de Gastos')
 });
 
-router.get('/misitio/about', (req,res)=>{
+router.get('/api/about', (req,res)=>{
     res.send('Acerca del sitio')
 });
 
-router.get('/misitio/contactos',(req,res)=>{
+router.get('/api/contactos',(req,res)=>{
     res.sendFile('./backend/contacto.avif',{
         root:__dirname
     })
 });
 
-router.post('/misitio/calculos',(req,res)=>{
+router.post('/api/calculos',(req,res)=>{
     console.log(req.body);
     res.send("Cálculo del impuesto a la renta");
 });

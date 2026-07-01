@@ -10,8 +10,7 @@ gastosControllers.getGastos= async(req, res)=>
 
 //metodo POST
 gastosControllers.addGasto= async(req,res)=>{
-    const gasto=new Gasto({
-        
+    const gasto=new Gasto({        
         "tipo": req.body.tipo,            
         "monto":req.body.monto,
         "descripcion":req.body.descripcion
@@ -21,6 +20,7 @@ gastosControllers.addGasto= async(req,res)=>{
     res.json('status: Gasto guardado');
 }
 
+//metodo PUT
 gastosControllers.editGasto=async(req,res)=>{
     const {_id}=req.params;
     const gasto={
@@ -31,14 +31,20 @@ gastosControllers.editGasto=async(req,res)=>{
     await Gasto.findByIdAndUpdate(_id, {$set:gasto},{new: true});
     res.json('status: Gasto actualizado');
 }
-
+//METODO DELETE
 gastosControllers.deleteGasto=async(req,res)=>{
     await Gasto.findByIdAndRemove(req.params.id);
     res.json('status: Gasto borrado');
 
-
+}
+/*
+gastosController.getGasto=async(req,res)=>{
+    console.log(req.params.id);
+    const gasto= await Gasto.findById(req.params.id);
+    res.json(gasto);
 }
 
+*/
 
 module.exports=gastosControllers;
 

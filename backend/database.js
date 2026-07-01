@@ -1,8 +1,7 @@
 const mongoose=require('mongoose');
-mongoose.set('strictQuery', false);
 
-const URI='mongodb://127.0.0.1/gastos';
-
+//const URI='mongodb://127.0.0.1/bd_gastos';
+const URI='mongodb+srv://pmpvhr:admin2024@cluster0.maogajl.mongodb.net/?appName=Cluster0';
 mongoose.connect(URI)
 .then(db=> console.log('BD conectada'))
 .catch(err => console.error(err));
